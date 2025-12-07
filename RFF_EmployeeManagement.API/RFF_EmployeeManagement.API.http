@@ -1,0 +1,6 @@
+@RFF_EmployeeManagement.API_HostAddress = http://localhost:5261
+
+GET {{RFF_EmployeeManagement.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
