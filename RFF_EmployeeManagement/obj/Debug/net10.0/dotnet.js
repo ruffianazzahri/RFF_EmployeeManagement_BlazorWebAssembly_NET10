@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "RFF_EmployeeManagement",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-Zevx84+R8vOLnkEG3Rb+xERyibcs6S1T2xhte1QWR+w=",
+    "hash": "sha256-sUMezwATJ4hrRprt9GWAyx4/DSkLAc51LSZWOeVr5Ig=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.xanz2e7ksm.js"
@@ -1039,25 +1039,25 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "RFF_EmployeeManagement.Shared.wasm",
-        "name": "RFF_EmployeeManagement.Shared.6hrozvrv0m.wasm",
-        "integrity": "sha256-5g87sLfHPqCNddmBR2Mt5Aj5SxmPZhiGKGLVycZH8Ag="
+        "name": "RFF_EmployeeManagement.Shared.8t9j9qgm9y.wasm",
+        "integrity": "sha256-lHbrdJgn5n77Aa0D72g1q7zcuJMzuNCWqqvJ2Too3LE="
       },
       {
         "virtualPath": "RFF_EmployeeManagement.wasm",
-        "name": "RFF_EmployeeManagement.sef15y5hkt.wasm",
-        "integrity": "sha256-RIEADXu1HHV90G5J4LlpD7MnGFRexcpHTQBnVb3vZrk="
+        "name": "RFF_EmployeeManagement.rkfbs831wv.wasm",
+        "integrity": "sha256-ZbDdoUL2vNzRWchkUMcxCK58/nTn8bolzXeT8XSQuVo="
       }
     ],
     "pdb": [
       {
         "virtualPath": "RFF_EmployeeManagement.Shared.pdb",
-        "name": "RFF_EmployeeManagement.Shared.dd8ef42h4d.pdb",
-        "integrity": "sha256-4YDtHCwwN5V6BAhO2+cQZ5UbBNGNUOqBSOaAETC7WgY="
+        "name": "RFF_EmployeeManagement.Shared.l8t5sn0zpt.pdb",
+        "integrity": "sha256-u8RZ+VZT3LqdPVErfxWawrAQrV/QFpHw7EYQuvKcTFY="
       },
       {
         "virtualPath": "RFF_EmployeeManagement.pdb",
-        "name": "RFF_EmployeeManagement.orjkblateh.pdb",
-        "integrity": "sha256-7B8S014EYJG0HDueqFjMRYrtGk3dIoo3Hk9+mTE/h3I="
+        "name": "RFF_EmployeeManagement.omxahmtll0.pdb",
+        "integrity": "sha256-wKHatnkcUilwwpLXRGkrV6uwBrikL/LlWUjLGEdrkTQ="
       }
     ],
     "libraryInitializers": [

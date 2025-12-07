@@ -1,6 +1,24 @@
-html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+:root {
+    --bg: #0b0f1a;
+    --surface: #131a27;
+    --surface-2: #1a2334;
+    --text: #e6eaf3;
+    --text-muted: #a7b0c3;
+    --border: #253049;
+    --primary: #3b82f6;
+    --primary-light: #60a5fa;
 }
+
+
+html, body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+a, .btn-link {
+    color: var(--primary);
+}
+
 
 h1:focus {
     outline: none;
@@ -112,4 +130,166 @@ code {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
+}
+
+/* ====== Sidebar biru gradient ====== */
+.sidebar {
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+    color: #eaf2ff;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+    .sidebar .nav-link {
+        color: #dbe8ff;
+        border-radius: 8px;
+        padding: 0.6rem 0.85rem;
+    }
+
+        .sidebar .nav-link.active,
+        .sidebar .nav-link:hover {
+            background: rgba(255,255,255,0.12);
+            color: #ffffff;
+        }
+
+
+/* ====== Navbar dark ====== */
+.navbar {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+    .navbar .navbar-brand,
+    .navbar .nav-link,
+    .navbar-toggler {
+        color: #e6eaf3 !important;
+    }
+
+.navbar-toggler-icon {
+    filter: invert(100%);
+}
+
+
+.card, .modal-content {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.table {
+    color: var(--text);
+    background-color: var(--surface);
+}
+
+    .table thead th {
+        background-color: var(--surface-2);
+        color: var(--text);
+        border-color: var(--border);
+    }
+
+.form-control, .form-select {
+    background-color: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+    .form-control::placeholder {
+        color: var(--text-muted);
+    }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border: none;
+    color: #fff;
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    }
+
+/* DataTables wrapper dark mode */
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    background-color: #1a2334;
+    color: #e6eaf3;
+    border: 1px solid #253049;
+    border-radius: 6px;
+    padding: 0.35rem 0.6rem;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: #e6eaf3 !important;
+    border: 1px solid #253049;
+    background-color: #131a27;
+    margin: 0 2px;
+    border-radius: 6px;
+}
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: linear-gradient(135deg, #3b82f6, #60a5fa) !important;
+        border-color: #3b82f6;
+        color: #fff !important;
+    }
+
+.dataTables_wrapper .dataTables_info {
+    color: #a7b0c3;
+}
+
+table.dataTable thead th {
+    background-color: #1a2334;
+    color: #e6eaf3;
+    border-color: #253049;
+}
+
+table.dataTable tbody td {
+    background-color: #131a27;
+    color: #e6eaf3;
+    border-color: #253049;
+}
+
+table.dataTable tbody tr:hover {
+    background-color: #1f2a3d;
+}
+
+/* Sidebar gradient styling */
+.page > .sidebar {
+    background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%) !important;
+    color: #eaf2ff;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+/* Sidebar nav links */
+.page .sidebar .nav-link {
+    color: #dbe8ff;
+    border-radius: 8px;
+    padding: 0.6rem 0.85rem;
+    display: block;
+}
+
+    .page .sidebar .nav-link.active,
+    .page .sidebar .nav-link:hover {
+        background: rgba(255,255,255,0.12);
+        color: #ffffff;
+    }
+
+/* Navbar dark styling */
+.page main .top-row {
+    background-color: #1a1f29;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: #e6eaf3;
+    padding: 0.75rem 1rem;
+}
+
+    .page main .top-row a {
+        color: #e6eaf3;
+        text-decoration: none;
+    }
+
+        .page main .top-row a:hover {
+            color: #60a5fa;
+        }
+
+.top-row[b-f5ha1lmt9f] {
+    background-color: transparent !important;
 }

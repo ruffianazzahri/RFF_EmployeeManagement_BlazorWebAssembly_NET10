@@ -17,7 +17,6 @@ C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_Emplo
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
-C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\datatable-helper.js
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\css\app.css
@@ -27,6 +26,7 @@ C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_Emplo
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\js\datatable-helper.js
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
@@ -46,9 +46,9 @@ C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_Emplo
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
 C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
 wwwroot\css\app.css
-wwwroot\datatable-helper.js
 wwwroot\favicon.png
 wwwroot\icon-192.png
+wwwroot\js\datatable-helper.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css

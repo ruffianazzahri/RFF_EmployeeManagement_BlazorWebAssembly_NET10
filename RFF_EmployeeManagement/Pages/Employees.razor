@@ -1,6 +1,8 @@
 ﻿@using RFF_EmployeeManagement.Shared.Models
 @page "/employees"
 @inject HttpClient Http
+@inject IJSRuntime JS
+
 
 <div class="container-fluid mt-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -22,7 +24,8 @@
     {
         <div class="card shadow-sm">
             <div class="card-body">
-                <table class="table table-striped table-bordered" style="width:100%">
+                <table id="employeeTable" class="table table-striped table-bordered" style="width:100%">
+
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -326,6 +329,7 @@
     }
 </style>
 
+
 @code {
     private List<Employee> employees = new();
     private Employee? selectedEmployee;
@@ -341,9 +345,20 @@
     private string alertClass = "";
     private string? errorMessage;
 
+    private bool initialized = false;
+
     protected override async Task OnInitializedAsync()
     {
         await LoadData();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!initialized && !isLoading && employees.Count > 0)
+        {
+            await JS.InvokeVoidAsync("activateDataTable");
+            initialized = true;
+        }
     }
 
     private async Task LoadData()
