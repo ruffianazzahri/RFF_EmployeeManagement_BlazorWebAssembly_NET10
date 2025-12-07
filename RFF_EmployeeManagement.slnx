@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="RFF_EmployeeManagement.API/RFF_EmployeeManagement.API.csproj" />
+  <Project Path="RFF_EmployeeManagement.Shared/RFF_EmployeeManagement.Shared.csproj" />
   <Project Path="RFF_EmployeeManagement/RFF_EmployeeManagement.csproj" />
 </Solution>

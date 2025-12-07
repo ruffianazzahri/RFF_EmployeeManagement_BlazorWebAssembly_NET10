@@ -1,38 +1,42 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using RFF_EmployeeManagement.API.Data;
-using System;
-
-
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// ✅ WAJIB
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 
+// ✅ DB
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    ));
 
-builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+// ✅ CORS (Blazor WASM)
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("cors", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
+// ✅ HARUS DI SINI (HANYA PANGGIL 1x)
+app.UseCors("cors");
 
-
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
+// ✅ INI BIANG 404 JIKA HILANG
 app.MapControllers();
+
+app.MapGet("/_routes", (IEnumerable<EndpointDataSource> sources) =>
+{
+    return sources.SelectMany(s => s.Endpoints)
+        .OfType<RouteEndpoint>()
+        .Select(e => e.RoutePattern.RawText);
+});
+
+// ❌ HAPUS BARIS INI (duplikat & policy tidak ada)
+// app.UseCors("AllowBlazorClient");
 
 app.Run();

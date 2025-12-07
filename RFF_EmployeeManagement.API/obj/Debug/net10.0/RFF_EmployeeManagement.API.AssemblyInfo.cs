@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RFF_EmployeeManagement.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b248439139ac40d9b2f72883f837d7cbd46032bf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+739474182338af24eff767b55329b226d5366686")]
 [assembly: System.Reflection.AssemblyProductAttribute("RFF_EmployeeManagement.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RFF_EmployeeManagement.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

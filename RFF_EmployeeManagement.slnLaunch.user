@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "RFF_EmployeeManagement\\RFF_EmployeeManagement.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "RFF_EmployeeManagement.API\\RFF_EmployeeManagement.API.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

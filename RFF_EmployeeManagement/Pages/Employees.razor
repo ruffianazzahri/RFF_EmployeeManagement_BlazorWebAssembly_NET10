@@ -1,0 +1,521 @@
+﻿@using RFF_EmployeeManagement.Shared.Models
+@page "/employees"
+@inject HttpClient Http
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Employee Management</h3>
+        <button class="btn btn-primary" @onclick="OpenAdd">
+            ➕ Add Employee
+        </button>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-striped table-bordered" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Position</th>
+                            <th>Salary</th>
+                            <th>Hire Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var emp in employees)
+                        {
+                            <tr>
+                                <td>@emp.FirstName @emp.LastName</td>
+                                <td>@emp.Email</td>
+                                <td>@emp.Department</td>
+                                <td>@emp.Position</td>
+                                <td>@emp.Salary.ToString("C")</td>
+                                <td>@emp.HireDate.ToString("dd MMM yyyy")</td>
+                                <td>
+                                    <button class="btn btn-sm btn-warning me-1" @onclick="() => Edit(emp)">
+                                        ✏️ Edit
+                                    </button>
+                                    <button class="btn btn-sm btn-danger" @onclick="() => ConfirmDelete(emp)">
+                                        🗑️ Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    <!-- Modal Form Add/Edit -->
+    @if (showModal)
+    {
+        <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            @if (isEdit)
+                            {
+                                <text>✏️ Edit Employee</text>
+                            }
+                            else
+                            {
+                                <text>➕ Add New Employee</text>
+                            }
+                        </h5>
+                        <button type="button" class="btn-close" @onclick="CloseModal"></button>
+                    </div>
+
+                    <EditForm Model="selectedEmployee" OnValidSubmit="ShowSaveConfirmation">
+                        <DataAnnotationsValidator />
+
+                        <div class="modal-body">
+                            @if (!string.IsNullOrEmpty(errorMessage))
+                            {
+                                <div class="alert alert-danger alert-dismissible">
+                                    @errorMessage
+                                    <button type="button" class="btn-close" @onclick="() => errorMessage = null"></button>
+                                </div>
+                            }
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">First Name <span class="text-danger">*</span></label>
+                                    <InputText @bind-Value="selectedEmployee.FirstName" class="form-control" placeholder="Enter first name" />
+                                    <ValidationMessage For="@(() => selectedEmployee.FirstName)" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name <span class="text-danger">*</span></label>
+                                    <InputText @bind-Value="selectedEmployee.LastName" class="form-control" placeholder="Enter last name" />
+                                    <ValidationMessage For="@(() => selectedEmployee.LastName)" />
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Email <span class="text-danger">*</span></label>
+                                    <InputText @bind-Value="selectedEmployee.Email" type="email" class="form-control" placeholder="employee@example.com" />
+                                    <ValidationMessage For="@(() => selectedEmployee.Email)" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Department <span class="text-danger">*</span></label>
+                                    <InputText @bind-Value="selectedEmployee.Department" class="form-control" placeholder="e.g., IT, HR, Sales" />
+                                    <ValidationMessage For="@(() => selectedEmployee.Department)" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Position <span class="text-danger">*</span></label>
+                                    <InputText @bind-Value="selectedEmployee.Position" class="form-control" placeholder="e.g., Developer, Manager" />
+                                    <ValidationMessage For="@(() => selectedEmployee.Position)" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Salary <span class="text-danger">*</span></label>
+                                    <InputNumber @bind-Value="selectedEmployee.Salary" class="form-control" placeholder="0" />
+                                    <ValidationMessage For="@(() => selectedEmployee.Salary)" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Hire Date <span class="text-danger">*</span></label>
+                                    <InputDate @bind-Value="selectedEmployee.HireDate" class="form-control" />
+                                    <ValidationMessage For="@(() => selectedEmployee.HireDate)" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" @onclick="CloseModal" disabled="@isSaving">
+                                ❌ Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary" disabled="@isSaving">
+                                @if (isSaving)
+                                {
+                                    <span class="spinner-border spinner-border-sm me-1"></span>
+                                    <text>Saving...</text>
+                                }
+                                else
+                                {
+                                    <text>✅ Save</text>
+                                }
+                            </button>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Modal Save Confirmation -->
+    @if (showSaveConfirm)
+    {
+        <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.7); z-index: 1060;">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title">✅ Confirm @(isEdit ? "Update" : "Add")</h5>
+                        <button type="button" class="btn-close btn-close-white" @onclick="CancelSave"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-3"><strong>Apakah Anda yakin ingin @(isEdit ? "mengupdate" : "menambahkan") data berikut?</strong></p>
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tr>
+                                        <td width="35%" class="fw-bold">Name:</td>
+                                        <td>@selectedEmployee?.FirstName @selectedEmployee?.LastName</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Email:</td>
+                                        <td>@selectedEmployee?.Email</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Department:</td>
+                                        <td>@selectedEmployee?.Department</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Position:</td>
+                                        <td>@selectedEmployee?.Position</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Salary:</td>
+                                        <td>@selectedEmployee?.Salary.ToString("C")</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Hire Date:</td>
+                                        <td>@selectedEmployee?.HireDate.ToString("dd MMMM yyyy")</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" @onclick="CancelSave">Tidak, Batal</button>
+                        <button class="btn btn-primary" @onclick="SaveConfirmed">Ya, @(isEdit ? "Update" : "Simpan")</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Modal Delete Confirmation -->
+    @if (showDeleteConfirm)
+    {
+        <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title">🗑️ Confirm Delete</h5>
+                        <button type="button" class="btn-close btn-close-white" @onclick="CancelDelete"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p><strong>Apakah Anda yakin ingin menghapus employee berikut?</strong></p>
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tr>
+                                        <td width="35%" class="fw-bold">Name:</td>
+                                        <td>@employeeToDelete?.FirstName @employeeToDelete?.LastName</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Email:</td>
+                                        <td>@employeeToDelete?.Email</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Department:</td>
+                                        <td>@employeeToDelete?.Department</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold">Position:</td>
+                                        <td>@employeeToDelete?.Position</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                        <p class="text-danger mt-3 mb-0"><strong>⚠️ Tindakan ini tidak dapat dibatalkan!</strong></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" @onclick="CancelDelete">Tidak, Batal</button>
+                        <button class="btn btn-danger" @onclick="DeleteConfirmed" disabled="@isDeleting">
+                            @if (isDeleting)
+                            {
+                                <span class="spinner-border spinner-border-sm me-1"></span>
+                            }
+                            Ya, Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Toast Notification -->
+    @if (!string.IsNullOrEmpty(alertMessage))
+    {
+        <div class="position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+            <div class="alert @alertClass alert-dismissible fade show" role="alert">
+                @alertMessage
+                <button type="button" class="btn-close" @onclick="ClearAlert"></button>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .modal.show {
+        display: block;
+        animation: fadeIn 0.15s ease-in;
+    }
+
+    .modal-dialog {
+        animation: slideDown 0.3s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @@keyframes slideDown {
+        from {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .validation-message {
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+
+    .card {
+        border-radius: 8px;
+    }
+
+    .table-borderless td {
+        padding: 0.5rem 0;
+    }
+</style>
+
+@code {
+    private List<Employee> employees = new();
+    private Employee? selectedEmployee;
+    private Employee? employeeToDelete;
+    private bool showModal;
+    private bool showSaveConfirm;
+    private bool showDeleteConfirm;
+    private bool isEdit;
+    private bool isLoading = true;
+    private bool isSaving;
+    private bool isDeleting;
+    private string? alertMessage;
+    private string alertClass = "";
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        try
+        {
+            isLoading = true;
+            employees = await Http.GetFromJsonAsync<List<Employee>>("api/employees") ?? new();
+        }
+        catch (Exception ex)
+        {
+            ShowAlert($"Error loading data: {ex.Message}", "danger");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void OpenAdd()
+    {
+        selectedEmployee = new Employee
+        {
+            HireDate = DateTime.Now,
+            Salary = 0
+        };
+        isEdit = false;
+        errorMessage = null;
+        showModal = true;
+    }
+
+    private void Edit(Employee emp)
+    {
+        selectedEmployee = new Employee
+        {
+            Id = emp.Id,
+            FirstName = emp.FirstName,
+            LastName = emp.LastName,
+            Email = emp.Email,
+            Department = emp.Department,
+            Position = emp.Position,
+            Salary = emp.Salary,
+            HireDate = emp.HireDate
+        };
+        isEdit = true;
+        errorMessage = null;
+        showModal = true;
+    }
+
+    private void ShowSaveConfirmation()
+    {
+        showSaveConfirm = true;
+    }
+
+    private void CancelSave()
+    {
+        showSaveConfirm = false;
+    }
+
+    private async Task SaveConfirmed()
+    {
+        showSaveConfirm = false;
+        await Save();
+    }
+
+    private async Task Save()
+    {
+        try
+        {
+            isSaving = true;
+            errorMessage = null;
+
+            HttpResponseMessage response;
+
+            if (selectedEmployee!.Id == 0)
+            {
+                response = await Http.PostAsJsonAsync("api/employees", selectedEmployee);
+            }
+            else
+            {
+                response = await Http.PutAsJsonAsync($"api/employees/{selectedEmployee.Id}", selectedEmployee);
+            }
+
+            if (response.IsSuccessStatusCode)
+            {
+                showModal = false;
+                ShowAlert(isEdit ? "Employee berhasil diupdate!" : "Employee berhasil ditambahkan!", "success");
+                await LoadData();
+            }
+            else
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                errorMessage = $"Gagal menyimpan data: {error}";
+                showModal = true;
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+            showModal = true;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    private void CloseModal()
+    {
+        showModal = false;
+        selectedEmployee = null;
+        errorMessage = null;
+    }
+
+    private void ConfirmDelete(Employee emp)
+    {
+        employeeToDelete = emp;
+        showDeleteConfirm = true;
+    }
+
+    private void CancelDelete()
+    {
+        employeeToDelete = null;
+        showDeleteConfirm = false;
+    }
+
+    private async Task DeleteConfirmed()
+    {
+        if (employeeToDelete == null) return;
+
+        try
+        {
+            isDeleting = true;
+            var response = await Http.DeleteAsync($"api/employees/{employeeToDelete.Id}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                ShowAlert($"Employee {employeeToDelete.FirstName} {employeeToDelete.LastName} berhasil dihapus!", "success");
+                await LoadData();
+            }
+            else
+            {
+                ShowAlert("Gagal menghapus employee.", "danger");
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowAlert($"Error: {ex.Message}", "danger");
+        }
+        finally
+        {
+            isDeleting = false;
+            showDeleteConfirm = false;
+            employeeToDelete = null;
+        }
+    }
+
+    private void ShowAlert(string message, string type)
+    {
+        alertMessage = message;
+        alertClass = $"alert-{type}";
+        StateHasChanged();
+
+        _ = Task.Delay(3000).ContinueWith(_ =>
+        {
+            ClearAlert();
+            InvokeAsync(StateHasChanged);
+        });
+    }
+
+    private void ClearAlert()
+    {
+        alertMessage = null;
+    }
+}

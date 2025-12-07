@@ -1,0 +1,12 @@
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\bin\Debug\net10.0\RFF_EmployeeManagement.Shared.deps.json
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\bin\Debug\net10.0\RFF_EmployeeManagement.Shared.dll
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\bin\Debug\net10.0\RFF_EmployeeManagement.Shared.pdb
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\obj\Debug\net10.0\RFF_EmployeeManagement.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\obj\Debug\net10.0\RFF_EmployeeManagement.Shared.AssemblyInfoInputs.cache
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\obj\Debug\net10.0\RFF_EmployeeManagement.Shared.AssemblyInfo.cs
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\obj\Debug\net10.0\RFF_EmployeeManagement.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\obj\Debug\net10.0\RFF_EmployeeManagement.Shared.sourcelink.json
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\obj\Debug\net10.0\RFF_EmployeeManagement.Shared.dll
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\obj\Debug\net10.0\refint\RFF_EmployeeManagement.Shared.dll
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\obj\Debug\net10.0\RFF_EmployeeManagement.Shared.pdb
+C:\Users\Zephyrus G14\OneDrive\Documents\github\RFF_EmployeeManagement\RFF_EmployeeManagement.Shared\obj\Debug\net10.0\ref\RFF_EmployeeManagement.Shared.dll
